@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Barbero Ali Boubli</title>
+    <style>
+        :root { --verde: #00ff88; --azul: #00e5ff; --fondo: #0a0a0a; --tarjeta: #1a1a1a; --texto: #ffffff; --rojo: #ff4444; }
+        body { font-family: 'Segoe UI', Roboto, sans-serif; background: var(--fondo); color: var(--texto); padding: 10px; margin: 0; -webkit-tap-highlight-color: transparent; }
+        .container { max-width: 500px; margin: auto; padding-bottom: 50px; }
+        
+        .logo-container { text-align: center; margin: 25px 0 10px 0; }
+        .logo-box {
+            display: inline-block; background: #111; padding: 15px; border-radius: 25px;
+            border: 2px solid var(--verde); box-shadow: 0 0 20px rgba(0,255,136,0.2);
+            width: 50%; max-width: 180px;
+        }
+        .logo-box svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 0 8px var(--verde)); }
+        
+        .app-name { 
+            text-align: center; margin-top: 15px; font-size: 26px; font-weight: 300; 
+            letter-spacing: 4px; color: #fff; text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(0,255,136,0.6); font-family: 'Trebuchet MS', sans-serif;
+        }
+        .app-name b { color: var(--verde); font-weight: 900; }
+
+        .lang-bar { display: flex; justify-content: center; gap: 6px; margin: 20px 0; }
+        .lang-btn { background: #222; color: #888; border: 1px solid #333; padding: 8px 14px; border-radius: 12px; cursor: pointer; font-size: 11px; }
+        .lang-btn.active { background: var(--verde); color: black; font-weight: bold; }
+
+        .settings-box { background: var(--tarjeta); padding: 12px; border-radius: 15px; margin-bottom: 15px; border: 1px solid #333; display: flex; align-items: center; justify-content: space-between; }
+        .settings-box input { width: 60px; padding: 6px; text-align: center; background: #000; color: var(--verde); border: 1px solid #444; border-radius: 8px; font-weight: bold; font-size: 18px; }
+
+        .box { background: var(--tarjeta); padding: 25px; border-radius: 20px; border: 1px solid #333; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        label { display: block; color: #888; font-size: 11px; margin-bottom: 6px; text-transform: uppercase; }
+        input[type="number"] { width: 100%; padding: 15px; margin-bottom: 15px; border-radius: 12px; border: 1px solid #444; background: #000; color: white; font-size: 20px; box-sizing: border-box; outline: none; }
+        
+        button#main-btn { width: 100%; padding: 18px; border-radius: 15px; border: none; background: var(--verde); color: black; font-weight: bold; font-size: 18px; cursor: pointer; }
+
+        .resumen { display: grid; gap: 12px; margin-bottom: 20px; }
+        .card { background: var(--tarjeta); padding: 18px; border-radius: 18px; border-left: 6px solid var(--verde); }
+        .card h4 { margin: 0; font-size: 11px; color: #888; text-transform: uppercase; }
+        .monto { font-size: 24px; font-weight: bold; margin: 5px 0; }
+        .comis { color: var(--verde); font-size: 15px; font-weight: 600; margin-bottom: 5px; }
+        .polv-total { color: var(--azul); font-size: 12px; margin-top: 8px; border-top: 1px solid #2a2a2a; padding-top: 8px; font-weight: 500; }
+
+        .historial-box { background: var(--tarjeta); padding: 15px; border-radius: 20px; border: 1px solid #333; margin-top: 25px; }
+        .historial-titulo { color: var(--verde); font-size: 14px; font-weight: bold; letter-spacing: 1px; margin-bottom: 10px; text-transform: uppercase; }
+        .tabla-scroll { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; color: #bbb; }
+        th { padding: 10px 5px; border-bottom: 2px solid #333; color: #fff; font-size: 11px; text-transform: uppercase; }
+        td { padding: 10px 5px; border-bottom: 1px solid #222; }
+        .total-comis-box { background: #000; border: 1px dashed var(--verde); padding: 12px; border-radius: 10px; margin-bottom: 15px; text-align: center; }
+        .total-comis-box span { color: #fff; font-size: 12px; text-transform: uppercase; display: block; margin-bottom: 3px; }
+        .total-comis-box b { color: var(--verde); font-size: 20px; }
+
+        .item { background: #151515; padding: 12px; border-radius: 10px; margin-bottom: 6px; font-size: 13px; display: flex; justify-content: space-between; border: 1px solid #222; }
+        .btn-group { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+        .btn-export { background: transparent; color: var(--verde); border: 1px solid var(--verde); width: 100%; padding: 15px; border-radius: 12px; cursor: pointer; font-size: 14px; font-weight: bold; text-transform: uppercase; }
+        .btn-email { background: var(--verde); color: black; width: 100%; padding: 15px; border-radius: 12px; cursor: pointer; font-size: 14px; font-weight: bold; text-transform: uppercase; border: none; }
+        .btn-clear { background: transparent; color: var(--rojo); border: 1px solid var(--rojo); width: 100%; padding: 10px; border-radius: 12px; cursor: pointer; font-size: 11px; font-weight: bold; text-transform: uppercase; opacity: 0.6; margin-top: 10px; }
+        
+        .btn-action-edit { background: transparent; border: none; color: var(--azul); font-size: 14px; cursor: pointer; padding: 2px 6px; margin-right: 4px; }
+        .btn-action-delete { background: transparent; border: none; color: var(--rojo); font-size: 14px; cursor: pointer; padding: 2px 6px; }
+        .td-actions { text-align: right; white-space: nowrap; }
+
+        .rtl { direction: rtl; text-align: right; }
+        .rtl .td-actions { text-align: left; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="main-container">
+    <div class="logo-container">
+        <div class="logo-box">
+            <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                <g fill="none" stroke="#00ff88" stroke-width="15" stroke-linecap="round">
+                    <path d="M256,50c-65,0-120,52-120,118c0,38,18,72,46,94c-56,9-99,57-99,116v87h346v-87c0-59-43-107-99-116c28-22,46-56,46-94C376,102,321,50,256,50z"/>
+                    <path d="M180,400l-40-40m0,0c-15-15-15-40,0-55s40-15,55,0l40,40" stroke-width="12"/>
+                    <path d="M330,400l40-40m0,0l30-80" stroke-width="12"/>
+                </g>
+            </svg>
+        </div>
+        <div class="app-name" id="app-title">BARBERO <b>ALI BOUBLI</b></div>
+    </div>
+
+    <div class="lang-bar">
+        <button id="btn-es" class="lang-btn" onclick="setLang('es')">ES</button>
+        <button id="btn-fr" class="lang-btn" onclick="setLang('fr')">FR</button>
+        <button id="btn-en" class="lang-btn" onclick="setLang('en')">EN</button>
+        <button id="btn-ar" class="lang-btn" onclick="setLang('ar')">AR</button>
+    </div>
+
+    <div class="settings-box">
+        <span id="txt-set-pct">Comisión:</span>
+        <div><input type="number" id="pct-input" value="40" onchange="cambiarPct()"> <span style="color:var(--verde)">%</span></div>
+    </div>
+
+    <div class="box">
+        <label id="lbl-cli">Cantidad Clientes</label>
+        <input type="number" id="cli" placeholder="1" value="1" inputmode="numeric">
+        <label id="lbl-pago">Corte (€) por Cliente</label>
+        <input type="number" id="pago" placeholder="0.00" inputmode="decimal">
+        <label id="lbl-polv">Polveare (€) Total</label>
+        <input type="number" id="polv" placeholder="0.00" inputmode="decimal">
+        <button id="main-btn" onclick="guardar()">REGISTRAR</button>
+    </div>
+
+    <div class="resumen">
+        <div class="card">
+            <h4 id="txt-hoy">Hoy</h4>
+            <div class="monto" id="d-t">0.00 €</div>
+            <div id="d-c" class="comis">40%: 0.00 €</div>
+            <div id="d-p" class="polv-total">Polveare: 0.00 €</div>
+        </div>
+        <div class="card" style="border-left-color: #ffde00;">
+            <h4 id="txt-sem">Semana</h4>
+            <div class="monto" id="s-t">0.00 €</div>
+            <div id="s-c" class="comis" style="color:#ffde00;">40%: 0.00 €</div>
+            <div id="s-p" class="polv-total">Polveare: 0.00 €</div>
+        </div>
+        <div class="card" style="border-left-color: var(--azul);">
+            <h4 id="txt-mes">Mes</h4>
+            <div class="monto" id="m-t">0.00 €</div>
+            <div id="m-c" class="comis" style="color:var(--azul);">40%: 0.00 €</div>
+            <div id="m-p" class="polv-total">Polveare: 0.00 €</div>
+        </div>
+    </div>
+
+    <div id="lista"></div>
+    
+    <div class="btn-group">
+        <button class="btn-export" onclick="exportar()">DESCARGAR TABLA (€)</button>
+        <button class="btn-email" onclick="enviarEmail()">Mandar Registro por Email</button>
+    </div>
+
+    <div class="historial-box">
+        <div class="historial-titulo" id="txt-hist-tit">Historial de Trabajo</div>
+        
+        <div class="total-comis-box">
+            <span id="txt-tot-comis-tit">Total de todo Comisión</span>
+            <b id="total-todas-comisiones">0.00 €</b>
+        </div>
+
+        <div class="tabla-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th id="th-fecha">Fecha</th>
+                        <th id="th-hora">Hora</th>
+                        <th id="th-cli">Cant</th>
+                        <th id="th-precio">Total Corte</th>
+                        <th id="th-comis">Comis</th>
+                        <th style="text-align: right; width: 60px;">Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-cuerpo-historial">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <button class="btn-clear" onclick="borrarHistorial()">Limpiar Historial</button>
+</div>
+
+<script>
+    let datos = JSON.parse(localStorage.getItem('barber_ali_final')) || [];
+    let currentLang = localStorage.getItem('lang') || 'es';
+    let porciento = parseFloat(localStorage.getItem('barber_pct')) || 40;
+    let editIndex = -1;
+
+    const dic = {
+        es: { title: "BARBERO <b>ALI BOUBLI</b>", cli: "Cantidad Clientes", pago: "Corte (€) por Cliente", polv: "Polveare (€) Total", btn: "REGISTRAR", hoy: "Hoy", sem: "Semana", mes: "Mes", polTxt: "Polveare: ", setPct: "Comisión: ", alert: "¿Estás seguro de que quieres limpiar la pantalla? (Tu historial de trabajo no se borrará)", histTit: "Historial de Trabajo", totComis: "Total de todo Comisión", thF: "Fecha", thH: "Hora", thC: "Cant", thP: "Total Corte", thCo: "Comis" },
+        fr: { title: "BARBIER <b>ALI BOUBLI</b>", cli: "Quantité Clients", pago: "Coupe (€) par Client", polv: "Polveare (€) Total", btn: "ENREGISTRER", hoy: "Aujourd'hui", sem: "Semaine", mes: "Mois", polTxt: "Polveare: ", setPct: "Commission: ", alert: "Êtes-vous sûr de vouloir vider l'écran? (Votre historique ne sera pas effacé)", histTit: "Historique de Travail", totComis: "Total de toutes Commissions", thF: "Date", thH: "Heure", thC: "Qté", thP: "Total Coupe", thCo: "Comm" },
+        en: { title: "BARBER <b>ALI BOUBLI</b>", cli: "Client Quantity", pago: "Cut (€) per Client", polv: "Polveare (€) Total", btn: "REGISTER", hoy: "Today", sem: "Week", mes: "Month", polTxt: "Polveare: ", setPct: "Commission: ", alert: "Are you sure you want to clear the screen? (Your work history will not be deleted)", histTit: "Work History", totComis: "Total of all Commission", thF: "Date", thH: "Time", thC: "Qty", thP: "Total Cut", thCo: "Comm" },
+        ar: { title: "الحلاق <b>علي بوبلي</b>", cli: "عدد الزبائن", pago: "سعر القص (€) للواحد", polv: "بودرة (€) الإجمالي", btn: "تسجيل", hoy: "اليوم", sem: "الأسبوع", mes: "الشهر", polTxt: "بودرة: ", setPct: "عمولتي: ", alert: "هل أنت متأكد أنك تريد تنظيف الشاشة؟ (سجل العمل الكامل لن يحذف)", histTit: "سجل العمل الكامل", totComis: "مجموع كل العمولات", thF: "التاريخ", thH: "الوقت", thC: "العدد", thP: "إجمالي القص", thCo: "عمولة" }
+    };
+
+    function setLang(l) {
+        currentLang = l; localStorage.setItem('lang', l);
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('btn-'+l).classList.add('active');
+        document.getElementById('main-container').className = (l === 'ar' ? 'container rtl' : 'container');
+        
+        // Traducción del título principal
+        document.getElementById('app-title').innerHTML = dic[l].title;
+        
+        document.getElementById('lbl-cli').innerText = dic[l].cli;
+        document.getElementById('lbl-pago').innerText = dic[l].pago;
+        document.getElementById('lbl-polv').innerText = dic[l].polv;
+        document.getElementById('main-btn').innerText = dic[l].btn;
+        document.getElementById('txt-hoy').innerText = dic[l].hoy;
+        document.getElementById('txt-sem').innerText = dic[l].sem;
+        document.getElementById('txt-mes').innerText = dic[l].mes;
+        document.getElementById('txt-set-pct').innerText = dic[l].setPct;
+        
+        document.getElementById('txt-hist-tit').innerText = dic[l].histTit;
+        document.getElementById('txt-tot-comis-tit').innerText = dic[l].totComis;
+        document.getElementById('th-fecha').innerText = dic[l].thF;
+        document.getElementById('th-hora').innerText = dic[l].thH;
+        document.getElementById('th-cli').innerText = dic[l].thC;
+        document.getElementById('th-precio').innerText = dic[l].thP;
+        document.getElementById('th-comis').innerText = dic[l].thCo;
+        mostrar();
+    }
+
+    function cambiarPct() {
+        porciento = parseFloat(document.getElementById('pct-input').value) || 0;
+        localStorage.setItem('barber_pct', porciento); mostrar();
+    }
+
+    function guardar() {
+        const cantClientes = parseInt(document.getElementById('cli').value) || 1;
+        const precioPorCliente = parseFloat(document.getElementById('pago').value) || 0;
+        const o = parseFloat(document.getElementById('polv').value) || 0;
+        
+        if(precioPorCliente <= 0 && o <= 0) return;
+        
+        const totalCorteCalculado = precioPorCliente * cantClientes;
+        const ahora = new Date();
+        
+        if (editIndex > -1) {
+            datos[editIndex] = {
+                cliente: cantClientes, 
+                pago: totalCorteCalculado, 
+                polv: o, 
+                fecha: datos[editIndex].fecha, 
+                hora: datos[editIndex].hora,   
+                timestamp: datos[editIndex].timestamp
+            };
+            editIndex = -1;
+            document.getElementById('main-btn').innerText = dic[currentLang].btn;
+        } else {
+            datos.push({
+                cliente: cantClientes, 
+                pago: totalCorteCalculado, 
+                polv: o, 
+                fecha: ahora.toLocaleDateString(),
+                hora: ahora.getHours() + ":" + String(ahora.getMinutes()).padStart(2,'0'),
+                timestamp: ahora.getTime()
+            });
+        }
+        
+        localStorage.setItem('barber_ali_final', JSON.stringify(datos));
+        document.getElementById('cli').value = "1"; 
+        document.getElementById('pago').value = ""; 
+        document.getElementById('polv').value = "";
+        mostrar();
+    }
+
+    function iniciarEdicion(idx) {
+        editIndex = idx;
+        const item = datos[idx];
+        const precioUnitario = item.pago / item.cliente;
+        
+        document.getElementById('cli').value = item.cliente;
+        document.getElementById('pago').value = precioUnitario.toFixed(2);
+        document.getElementById('polv').value = item.polv;
+        
+        document.getElementById('main-btn').innerText = currentLang === 'ar' ? 'تعديل' : 'ACTUALIZAR';
+        window.scrollTo({ top: 300, behavior: 'smooth' });
+    }
+
+    function eliminarFila(idx) {
+        datos.splice(idx, 1);
+        localStorage.setItem('barber_ali_final', JSON.stringify(datos));
+        mostrar();
+    }
+
+    function mostrar() {
+        document.getElementById('pct-input').value = porciento;
+        const hoyStr = new Date().toLocaleDateString();
+        let hoy = 0, phoy = 0, sem = 0, psem = 0, mes = 0, pmes = 0, totalTodasComis = 0;
+        
+        datos.forEach(r => {
+            let comiFila = r.pago * (porciento / 100);
+            totalTodasComis += comiFila;
+
+            if(r.fecha === hoyStr) { hoy += r.pago; phoy += r.polv; }
+            sem += r.pago; psem += r.polv;
+            mes += r.pago; pmes += r.polv;
+        });
+
+        const mult = porciento / 100;
+        document.getElementById('d-t').innerText = hoy.toFixed(2) + " €";
+        document.getElementById('d-c').innerText = `${porciento}%: ${(hoy * mult).toFixed(2)} €`;
+        document.getElementById('d-p').innerText = dic[currentLang].polTxt + phoy.toFixed(2) + " €";
+        document.getElementById('s-t').innerText = sem.toFixed(2) + " €";
+        document.getElementById('s-c').innerText = `${porciento}%: ${(sem * mult).toFixed(2)} €`;
+        document.getElementById('s-p').innerText = dic[currentLang].polTxt + psem.toFixed(2) + " €";
+        document.getElementById('m-t').innerText = mes.toFixed(2) + " €";
+        document.getElementById('m-c').innerText = `${porciento}%: ${(mes * mult).toFixed(2)} €`;
+        document.getElementById('m-p').innerText = dic[currentLang].polTxt + pmes.toFixed(2) + " €";
+
+        document.getElementById('total-todas-comisiones').innerText = totalTodasComis.toFixed(2) + " €";
+
+        let htmlRapido = "";
+        [...datos].reverse().slice(0,5).forEach(r => {
+            htmlRapido += `<div class="item"><span><b>x${r.cliente} Cli</b> | ${r.pago.toFixed(2)}€</span><small>${r.hora}</small></div>`;
+        });
+        document.getElementById('lista').innerHTML = htmlRapido;
+
+        let htmlTabla = "";
+        for (let i = datos.length - 1; i >= 0; i--) {
+            let r = datos[i];
+            let comisR = (r.pago * mult).toFixed(2);
+            htmlTabla += `<tr>
+                <td>${r.fecha}</td>
+                <td>${r.hora}</td>
+                <td><b>x${r.cliente}</b></td>
+                <td>${r.pago.toFixed(2)}€</td>
+                <td style="color: var(--verde); font-weight: bold;">${comisR}€</td>
+                <td class="td-actions">
+                    <button class="btn-action-edit" onclick="iniciarEdicion(${i})" title="Editar">✏️</button>
+                    <button class="btn-action-delete" onclick="eliminarFila(${i})" title="Eliminar">❌</button>
+                </td>
+            </tr>`;
+        }
+        document.getElementById('tabla-cuerpo-historial').innerHTML = htmlTabla;
+    }
+
+    function exportar() {
+        if(datos.length === 0) return alert("No hay datos");
+        let csv = "sep=,\nFecha,Hora,Cantidad_Clientes,Total_Corte,Polveare,Total,Comision (" + porciento + "%)\n";
+        datos.forEach(r => {
+            let total = r.pago + r.polv;
+            let comi = (r.pago * (porciento/100)).toFixed(2);
+            csv += `${r.fecha},${r.hora},x${r.cliente},"${r.pago.toFixed(2)} €","${r.polv.toFixed(2)} €","${total.toFixed(2)} €","${comi} €"\n`;
+        });
+        const blob = new Blob(["\ufeff", csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "Reporte_Ali_Boubli.csv";
+        link.click();
+    }
+
+    function enviarEmail() {
+        if(datos.length === 0) return alert("No hay datos para enviar");
+        let cuerpo = "REGISTRO DE BARBERIA - ALI BOUBLI%0A%0A";
+        datos.forEach(r => {
+            let total = r.pago + r.polv;
+            let comi = (r.pago * (porciento/100)).toFixed(2);
+            cuerpo += `Fecha: ${r.fecha} | Hora: ${r.hora} | Cant: x${r.cliente} | Total Corte: ${r.pago}€ | Polv: ${r.polv}€ | Comision: ${comi}€%0A`;
+        });
+        window.location.href = `mailto:aliboubli854@gmail.com?subject=Registro de Barbero Ali&body=${cuerpo}`;
+    }
+
+    function borrarHistorial() {
+        if(confirm(dic[currentLang].alert)) {
+            document.getElementById('cli').value = "1"; 
+            document.getElementById('pago').value = ""; 
+            document.getElementById('polv').value = "";
+            editIndex = -1;
+            document.getElementById('main-btn').innerText = dic[currentLang].btn;
+            mostrar();
+        }
+    }
+    setLang(currentLang);
+</script>
+</body>
+</html>
